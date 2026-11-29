@@ -17,10 +17,13 @@ class StackWidgets extends StatelessWidget {
         child: Stack(
           children: [
             Positioned.fill(
-                child: Image.network(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.network(
                   'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee',
                   fit: BoxFit.cover,
                 )
+            ),
             ),
             Positioned.fill(
                 child: Container(
