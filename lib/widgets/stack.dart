@@ -14,13 +14,16 @@ class StackWidget extends StatelessWidget {
           padding: EdgeInsets.all(16),
         child: Stack(
           children: [
-            const CircleAvatar(
-              radius: 70,
-                backgroundColor: Colors.green,
-              child: Icon(
-                Icons.person,
-                color: Colors.white,
-                size: 50,
+            Container(
+              padding: EdgeInsets.all(3),
+              decoration: const BoxDecoration(
+                color: Colors.green,
+                shape: BoxShape.circle
+              ),
+
+              child: const CircleAvatar(
+                  radius: 70,
+                  backgroundImage: AssetImage('assets/images/image.jpg')
               ),
             ),
             Positioned(
@@ -41,7 +44,33 @@ class StackWidget extends StatelessWidget {
                   ),
             )
                 )
+                ),
+            Stack(
+              children: [
+                Container(
+                  padding: EdgeInsets.all(16),
+                  child: Icon(Icons.notifications,
+                    color: Colors.blue,
+                    size: 90,
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  child: Container(
+                    padding: EdgeInsets.all(3),
+                    child: CircleAvatar(
+                      backgroundColor: Colors.white,
+                      child: Text("3",
+                      style: TextStyle(
+                        color: Colors.red,
+                        fontWeight: FontWeight(500)
+                      ),),
+                    ),
+                  ),
                 )
+              ],
+            )
           ],
         )
     )
