@@ -4,7 +4,14 @@ class SimpleProfileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(padding: EdgeInsets.all(16),
+    return Scaffold(
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            Navigator.pushNamed(context, '/task');
+          },
+          child: const Icon(Icons.skip_next),
+        ),
+      body: Padding(padding: EdgeInsets.all(16),
       child: Container(
         height: 200,
         width: double.infinity,
@@ -166,6 +173,7 @@ class SimpleProfileCard extends StatelessWidget {
           ],
         ),
       ),
+    )
     );
   }
 }

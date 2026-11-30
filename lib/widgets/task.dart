@@ -7,6 +7,13 @@ class UiWidgets extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Learning Log')),
+
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.pushNamed(context, '/profile');
+        },
+        child: const Icon(Icons.skip_next),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Container(
