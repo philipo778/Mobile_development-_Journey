@@ -1,28 +1,75 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:widgets/services/user_service.dart';
 
-class HomeScreen extends StatelessWidget {
+import 'package:flutter/material.dart';
+
+import '../services/user_service.dart';
+import '../models/user.dart';
+
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
-  void loadUsers() async{
-    final userService = UserService();
-    final users = await userService.fetchUsers();
-    print(users[0].name);
-    print(users[0].email);
-    print(users.length);
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final userService = UserService();
+
+  late Future<List<User>> usersFuture;
+
+  @override
+  void initState() {
+    super.initState();
+
+    usersFuture = userService.fetchUsers();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("User directory"),
+        title: const Text("User Directory"),
       ),
-      body: Center(
-        child: ElevatedButton(
-            onPressed: loadUsers,
-            child: const Text("Fetch Users")
-        ),
+
+      body: FutureBuilder<List<User>>(
+        future: usersFuture,
+
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+
+          if (snapshot.hasError) {
+            return Center(
+              child: Text("Error: ${snapshot.error}"),
+            );
+          }
+
+          if (snapshot.hasData) {
+            final users = snapshot.data!;
+
+            return ListView.builder(
+              itemCount: users.length,
+
+              itemBuilder: (context, index) {
+                final user = users[index];
+
+                return ListTile(
+                  leading: CircleAvatar(
+                    child: Text(user.name[0]),
+                  ),
+                  title: Text(user.name),
+                  subtitle: Text(user.email),
+                );
+              },
+            );
+          }
+
+          return const Center(
+            child: Text('No users found'),
+          );
+        },
       ),
     );
   }
