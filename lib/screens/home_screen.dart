@@ -16,11 +16,18 @@ class _HomeScreenState extends State<HomeScreen> {
 
   late Future<List<User>> usersFuture;
 
+  void refreshUsers(){
+    setState(() {
+      usersFuture = userService.fetchUsers();
+    });
+  }
+
   @override
   void initState() {
     super.initState();
 
     usersFuture = userService.fetchUsers();
+
   }
 
   @override
@@ -28,6 +35,11 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("User Directory"),
+        actions: [
+          IconButton(onPressed: refreshUsers,
+              icon: Icon(Icons.refresh)
+          )
+        ],
       ),
 
       body: FutureBuilder<List<User>>(
