@@ -54,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           if (snapshot.hasError) {
             return Center(
-              child: Text("Error: ${snapshot.error}"),
+              child: Text("Unable to connect to the server, \n Please check your internet connection and try again"),
             );
           }
 

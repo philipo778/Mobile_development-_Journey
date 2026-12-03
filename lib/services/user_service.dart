@@ -6,17 +6,33 @@ import '../models/user.dart';
 
 class UserService {
   Future<List<User>> fetchUsers() async {
-    final url = Uri.parse(
-      'https://jsonplaceholder.typicode.com/users',
-    );
+    try {
+      final url = Uri.parse(
+        'https://jsonplaceholder.typicode.com/users',
+      );
 
-    final response = await http.get(url);
-    final decodedData = jsonDecode(response.body);
+      final response = await http.get(url);
 
-    final users = (decodedData as List)
-    .map((userJson) => User.fromJson(userJson))
-    .toList();
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        final decodedData = jsonDecode(response.body);
 
-    return users;
+        final users = (decodedData as List)
+            .map((userJson) => User.fromJson(userJson))
+            .toList();
+
+        return users;
+      }
+      else {
+        throw Exception(
+          'Failed to load user. Status Code: ${response.statusCode}',
+        );
+      }
+    }
+
+    catch (error) {
+      throw Exception(
+        'Failed to Fetch users: $error',
+      );
+    }
   }
 }
