@@ -27,11 +27,19 @@ class UserService {
           'Failed to load user. Status Code: ${response.statusCode}',
         );
       }
+    } on http.ClientException{
+      throw Exception(
+        'Unable to connect to the server check out your connection'
+      );
+    } on FormatException{
+      throw Exception(
+        'The server returned invalid data'
+      );
     }
 
     catch (error) {
       throw Exception(
-        'Failed to Fetch users: $error',
+        'Unexpected error occured: $error',
       );
     }
   }

@@ -54,7 +54,34 @@ class _HomeScreenState extends State<HomeScreen> {
 
           if (snapshot.hasError) {
             return Center(
-              child: Text("Unable to connect to the server, \n Please check your internet connection and try again"),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.wifi_off,
+                    size: 50,
+                  ),
+                  const SizedBox(height: 16),
+                const Text(
+                  'Unable to load users',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Please check our internet connection and try again. ',
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                  ElevatedButton.icon(
+                      onPressed: refreshUsers,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Retry'),
+                  )
+                ],
+              ),
             );
           }
 
