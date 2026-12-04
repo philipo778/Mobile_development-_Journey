@@ -36,8 +36,8 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text("User Directory"),
         actions: [
-          IconButton(onPressed: refreshUsers,
-              icon: Icon(Icons.refresh)
+          IconButton(onPressed: testCreateUser,
+              icon: Icon(Icons.add)
           )
         ],
       ),
@@ -111,5 +111,20 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
     );
+  }
+
+  void testCreateUser() async {
+    try{
+      final newUser = await userService.createUser(
+          name: 'john doe',
+          username: 'john@',
+          email: 'johndoe@gmail.com'
+      );
+      print('Created User ${newUser.name}');
+      print('User ID: ${newUser.id}');
+    }
+    catch (error){
+      print(error);
+  }
   }
 }

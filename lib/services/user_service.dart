@@ -1,5 +1,4 @@
 import 'dart:convert';
-import '../models/user.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/user.dart';
@@ -42,5 +41,39 @@ class UserService {
         'Unexpected error occured: $error',
       );
     }
+  }
+
+  Future<User> createUser({
+    required String name,
+    required String username,
+    required String email,
+  }) async {
+    final Url = Uri.parse(
+      'https://jsonplaceholder.typicode.com/users',
+    );
+    final response = await http.post(
+        Url,
+      headers: {
+          'Content-Type': 'application/json',
+      },
+      body: jsonEncode({
+        'name': 'John Peter',
+        'username': 'John',
+        'email': 'john@gmail.com'
+      }),
+    );
+
+    if(response.statusCode == 201){
+      final decodedData = jsonDecode(response.body);
+
+      final newUser = User.fromJson(decodedData);
+      return newUser;
+    }
+    else {
+      throw Exception(
+        'Failed to create user. Status code: ${response.statusCode}'
+      );
+    }
+
   }
 }
